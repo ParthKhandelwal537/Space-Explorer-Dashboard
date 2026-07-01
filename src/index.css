@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* ── Dark mode (default) ─────────────────────── */
+  body {
+    @apply bg-[#000005] text-white font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-cosmos-500/40 text-white;
+  }
+
+  /* ── Light mode overrides ─────────────────────── */
+  html:not(.dark) body {
+    @apply bg-surface-light text-gray-900;
+  }
+
+  html:not(.dark) ::selection {
+    @apply bg-cosmos-300/40 text-gray-900;
+  }
+}
+
+@layer components {
+  /* Star field canvas */
+  .star-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--duration, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  /* ── Glassmorphism card ─────────────────────── */
+  .glass-card {
+    @apply rounded-2xl border;
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(15, 15, 30, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0, 0, 5, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  html:not(.dark) .glass-card {
+    border-color: rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.03);
+  }
+
+  /* ── Gradient text ─────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-cosmos-400 via-nebula-400 to-stardust-400 bg-clip-text text-transparent;
+  }
+
+  html:not(.dark) .gradient-text {
+    @apply from-cosmos-600 via-nebula-600 to-stardust-600;
+  }
+
+  /* ── Glow button ─────────────────────── */
+  .btn-cosmos {
+    @apply relative inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
+           bg-cosmos-600 hover:bg-cosmos-500 text-white transition-all duration-300
+           border border-cosmos-500/50 hover:border-cosmos-400/80;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+
+  .btn-cosmos:hover {
+    box-shadow: 0 0 35px rgba(99, 102, 241, 0.5), 0 4px 20px rgba(0,0,0,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-cosmos:active {
+    transform: translateY(0);
+  }
+
+  /* ── Date picker styling ─────────────────────── */
+  .date-input {
+    @apply bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm
+           focus:outline-none focus:border-cosmos-400 focus:ring-2 focus:ring-cosmos-500/20
+           transition-all duration-200 placeholder-white/30;
+    color-scheme: dark;
+  }
+
+  html:not(.dark) .date-input {
+    @apply bg-gray-100 border-gray-200 text-gray-900 placeholder-gray-400
+           focus:border-cosmos-500 focus:ring-cosmos-500/20;
+    color-scheme: light;
+  }
+
+  /* ── Filter select ─────────────────────── */
+  .filter-select {
+    @apply w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm
+           focus:outline-none focus:border-cosmos-400 focus:ring-2 focus:ring-cosmos-500/20 appearance-none
+           transition-all duration-200;
+  }
+
+  html:not(.dark) .filter-select {
+    @apply bg-gray-100 border-gray-200 text-gray-900
+           focus:border-cosmos-500 focus:ring-cosmos-500/20;
+  }
+
+  .filter-select option {
+    @apply bg-cosmos-950 text-white;
+  }
+
+  html:not(.dark) .filter-select option {
+    @apply bg-white text-gray-900;
+  }
+
+  /* ── Badge ─────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
+           border border-white/10;
+  }
+
+  html:not(.dark) .badge {
+    @apply border-gray-200;
+  }
+
+  /* ── Skeleton loader ─────────────────────── */
+  .skeleton {
+    @apply rounded-xl;
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  html:not(.dark) .skeleton {
+    background: linear-gradient(90deg, rgba(0,0,0,0.04) 25%, rgba(0,0,0,0.08) 50%, rgba(0,0,0,0.04) 75%);
+    background-size: 200% 100%;
+  }
+
+  /* ── Hide scrollbar ─────────────────────── */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ── DnD drop zone ─────────────────────── */
+  .drop-zone {
+    @apply border-2 border-dashed border-white/20 rounded-2xl transition-all duration-300;
+  }
+
+  .drop-zone.active {
+    @apply border-cosmos-400 bg-cosmos-500/10;
+    animation: dropGlow 1.5s ease-in-out infinite;
+  }
+
+  html:not(.dark) .drop-zone {
+    @apply border-gray-300;
+  }
+
+  html:not(.dark) .drop-zone.active {
+    @apply border-cosmos-500 bg-cosmos-100/50;
+  }
+
+  /* ── Drag overlay ─────────────────────── */
+  .drag-overlay {
+    @apply rounded-2xl shadow-2xl ring-2 ring-cosmos-400/50;
+    transform: scale(1.05) rotate(2deg);
+    opacity: 0.9;
+  }
+
+  /* ── Photo grid item ─────────────────────── */
+  .photo-card {
+    @apply rounded-2xl overflow-hidden transition-all duration-300;
+    background: rgba(15, 15, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .photo-card:hover {
+    @apply shadow-lg;
+    border-color: rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
+  }
+
+  html:not(.dark) .photo-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  html:not(.dark) .photo-card:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 8px 24px rgba(99,102,241,0.12);
+  }
+
+  /* ── Favorite heart ─────────────────────── */
+  .fav-heart {
+    @apply w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200
+           bg-black/40 backdrop-blur-sm border border-white/10 text-white/60 hover:text-red-400 hover:bg-black/60;
+  }
+
+  .fav-heart.active {
+    @apply text-red-500 bg-red-500/20 border-red-500/30;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+}
